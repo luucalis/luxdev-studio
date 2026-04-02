@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lux Dev Studio — Landing Pages e Sites que Convertem</title>
+<meta name="description" content="Design exclusivo, mensagem clara e CTA no ponto certo. Solicite seu orçamento no WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   VARIABLES & RESET
+══════════════════════════════════════════ */
+:root {
+  --black:   #0d0d0d;
+  --white:   #f2f2f0;
+  --neon:    #DCFF00;
+  --purple:  #4a00e0;
+  --gray1:   #1a1a1a;
+  --gray2:   #2a2a2a;
+  --gray3:   #3a3a3a;
+  --gray4:   #666;
+  --gray5:   #999;
+  --wa:      #25D366;
+  --nav-h:   72px;
+  --max-w:   1200px;
+  --ease:    cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Poppins',sans-serif;
+  font-weight:400;
+  line-height:1.6;
+  overflow-x:hidden;
+  cursor:none;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{cursor:none;font-family:inherit;border:none;background:none}
+ul{list-style:none}
+
+/* ══════════════════════════════════════════
+   CURSOR
+══════════════════════════════════════════ */
+#cur-dot{
+  position:fixed;width:7px;height:7px;
+  background:var(--neon);border-radius:50%;
+  pointer-events:none;z-index:99999;
+  top:0;left:0;will-change:transform;
+  box-shadow:0 0 8px var(--neon),0 0 20px rgba(220,255,0,.4);
+  transition:width .15s,height .15s,background .2s;
+}
+#cur-ring{
+  position:fixed;width:34px;height:34px;
+  border:1px solid rgba(220,255,0,.35);border-radius:50%;
+  pointer-events:none;z-index:99998;
+  top:0;left:0;will-change:transform;
+  transition:width .3s var(--ease),height .3s var(--ease),border-color .2s;
+}
+body.cursor-hover #cur-dot{width:12px;height:12px}
+body.cursor-hover #cur-ring{width:52px;height:52px;border-color:rgba(220,255,0,.6)}
+@media(hover:none){#cur-dot,#cur-ring{display:none}body{cursor:auto}button{cursor:pointer}}
+
+/* ══════════════════════════════════════════
+   LOGO
+══════════════════════════════════════════ */
+.logo{display:inline-flex;align-items:center;gap:14px;text-decoration:none}
+.logo-lux{
+  font-size:var(--lux-fs,32px);font-weight:800;
+  letter-spacing:-.03em;line-height:1;
+  color:var(--white);position:relative;display:inline-block;
+}
+.logo-lux::after{
+  content:'';position:absolute;left:-4px;right:-4px;top:50%;
+  height:2.5px;background:var(--neon);
+  transform:rotate(-22deg);transform-origin:left center;
+  box-shadow:0 0 4px var(--neon),0 0 12px var(--neon),0 0 28px rgba(220,255,0,.5);
+}
+.logo-lux::before{
+  content:'';position:absolute;right:-9px;top:4%;
+  width:8px;height:8px;border-radius:50%;background:var(--neon);
+  box-shadow:0 0 6px var(--neon),0 0 18px var(--neon),0 0 32px rgba(220,255,0,.6);
+}
+.logo-divider{width:1px;height:48px;background:var(--gray2);flex-shrink:0}
+.logo-wordmark{display:flex;flex-direction:column;gap:0}
+.logo-dev{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gray4);line-height:1.2}
+.logo-sep{width:100%;height:1px;background:var(--gray2);margin:5px 0}
+.logo-studio{font-size:10px;font-weight:300;letter-spacing:.38em;text-transform:uppercase;color:var(--gray3);line-height:1.2}
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:var(--nav-h);
+  display:flex;align-items:center;
+  padding:0 clamp(20px,5vw,60px);
+  transition:background .3s,backdrop-filter .3s,border-color .3s;
+  border-bottom:1px solid transparent;
+}
+#nav.scrolled{
+  background:rgba(13,13,13,.85);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-color:var(--gray2);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;max-width:var(--max-w);margin:0 auto;
+}
+.nav-links{display:flex;align-items:center;gap:36px}
+.nav-links a{
+  font-size:13px;font-weight:500;letter-spacing:.06em;
+  color:var(--gray5);transition:color .2s;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:100%;
+  height:1px;background:var(--neon);transition:right .3s var(--ease);
+}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{right:0}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--neon);color:var(--black);
+  font-size:12px;font-weight:700;letter-spacing:.08em;
+  padding:10px 22px;border-radius:100px;
+  transition:transform .2s,box-shadow .2s;
+  white-space:nowrap;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 24px rgba(220,255,0,.35)}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  width:30px;cursor:pointer;padding:4px;
+}
+.hamburger span{
+  display:block;height:2px;background:var(--white);
+  border-radius:2px;transition:transform .3s,opacity .3s,width .3s;
+}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;width:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;
+  background:rgba(13,13,13,.97);backdrop-filter:blur(20px);
+  flex-direction:column;align-items:center;justify-content:center;gap:36px;
+  z-index:999;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-size:24px;font-weight:700;letter-spacing:.06em;color:var(--gray5);transition:color .2s}
+.mobile-menu a:hover{color:var(--neon)}
+.mobile-menu .nav-cta{font-size:14px;padding:14px 32px}
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+#hero{
+  position:relative;min-height:100svh;
+  display:flex;align-items:center;
+  overflow:hidden;padding-top:var(--nav-h);
+}
+#hero-canvas{
+  position:absolute;inset:0;z-index:0;
+}
+.hero-inner{
+  position:relative;z-index:1;
+  width:100%;max-width:var(--max-w);
+  margin:0 auto;padding:0 clamp(20px,5vw,60px);
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:60px;
+}
+.hero-text{max-width:560px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(220,255,0,.08);border:1px solid rgba(220,255,0,.2);
+  border-radius:100px;padding:6px 16px;
+  font-size:11px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--neon);
+  margin-bottom:28px;
+}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon)}
+h1{
+  font-size:clamp(40px,5.5vw,68px);
+  font-weight:900;line-height:1.05;
+  letter-spacing:-.03em;
+  margin-bottom:24px;
+}
+h1 em{
+  font-style:normal;color:var(--neon);
+  display:inline-block;position:relative;
+}
+.hero-sub{
+  font-size:clamp(16px,1.8vw,20px);font-weight:300;
+  color:var(--gray5);line-height:1.7;
+  max-width:460px;margin-bottom:40px;
+}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--neon);color:var(--black);
+  font-size:14px;font-weight:700;letter-spacing:.04em;
+  padding:16px 32px;border-radius:100px;
+  transition:transform .2s,box-shadow .2s;
+  white-space:nowrap;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(220,255,0,.4)}
+.btn-primary svg{flex-shrink:0}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--gray2);color:var(--gray5);
+  font-size:14px;font-weight:500;letter-spacing:.04em;
+  padding:15px 28px;border-radius:100px;
+  transition:border-color .2s,color .2s;
+}
+.btn-secondary:hover{border-color:var(--gray4);color:var(--white)}
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+.hero-card{
+  position:relative;background:var(--gray1);
+  border:1px solid var(--gray2);border-radius:20px;
+  padding:32px;width:100%;max-width:400px;
+  box-shadow:0 32px 80px rgba(0,0,0,.5);
+}
+.hero-card::before{
+  content:'';position:absolute;inset:-1px;border-radius:21px;
+  background:linear-gradient(135deg,rgba(220,255,0,.15),transparent 50%,rgba(74,0,224,.1));
+  pointer-events:none;
+}
+.hc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.hc-dots{display:flex;gap:6px}
+.hc-dots span{width:10px;height:10px;border-radius:50%;background:var(--gray2)}
+.hc-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray4)}
+.hc-metric{
+  background:var(--black);border-radius:12px;padding:20px;
+  margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;
+}
+.hc-metric-val{font-size:28px;font-weight:800;color:var(--neon);line-height:1}
+.hc-metric-lbl{font-size:11px;color:var(--gray5);text-align:right;line-height:1.4}
+.hc-bar-row{display:flex;flex-direction:column;gap:8px}
+.hc-bar{background:var(--black);border-radius:8px;padding:12px 16px}
+.hc-bar-top{display:flex;justify-content:space-between;margin-bottom:8px;font-size:11px;color:var(--gray4)}
+.hc-bar-track{height:4px;background:var(--gray2);border-radius:4px;overflow:hidden}
+.hc-bar-fill{height:100%;border-radius:4px;background:var(--neon);box-shadow:0 0 8px rgba(220,255,0,.5)}
+.hero-accent-line{
+  position:absolute;right:-20px;top:30%;
+  width:2px;height:140px;
+  background:linear-gradient(to bottom,transparent,var(--neon),transparent);
+  box-shadow:0 0 16px var(--neon);
+  border-radius:2px;
+}
+.hero-stats{
+  display:flex;gap:32px;margin-top:48px;
+  padding-top:32px;border-top:1px solid var(--gray2);
+}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat-n{font-size:24px;font-weight:800;color:var(--white);letter-spacing:-.02em}
+.stat-l{font-size:12px;color:var(--gray5)}
+
+/* ══════════════════════════════════════════
+   SECTIONS (shared)
+══════════════════════════════════════════ */
+section{padding:clamp(80px,10vw,140px) clamp(20px,5vw,60px)}
+.section-inner{max-width:var(--max-w);margin:0 auto}
+.section-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:600;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--neon);
+  margin-bottom:20px;
+}
+.section-label::before{content:'';width:24px;height:1px;background:var(--neon)}
+h2{
+  font-size:clamp(32px,4vw,52px);font-weight:800;
+  letter-spacing:-.03em;line-height:1.1;
+  margin-bottom:16px;
+}
+.section-desc{
+  font-size:clamp(16px,1.6vw,18px);color:var(--gray5);
+  font-weight:300;max-width:560px;line-height:1.8;
+  margin-bottom:56px;
+}
+
+/* ══════════════════════════════════════════
+   SERVICES
+══════════════════════════════════════════ */
+#servicos{background:var(--gray1)}
+.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px}
+.service-card{
+  background:var(--black);border:1px solid var(--gray2);
+  border-radius:20px;padding:40px;
+  position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s;
+}
+.service-card::before{
+  content:'';position:absolute;inset:0;border-radius:20px;
+  background:linear-gradient(135deg,rgba(220,255,0,.04),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.service-card:hover{border-color:rgba(220,255,0,.3);transform:translateY(-4px)}
+.service-card:hover::before{opacity:1}
+.service-icon{
+  width:56px;height:56px;background:rgba(220,255,0,.08);
+  border:1px solid rgba(220,255,0,.15);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:24px;
+}
+.service-card h3{font-size:22px;font-weight:700;margin-bottom:12px;letter-spacing:-.02em}
+.service-card p{font-size:14px;color:var(--gray5);line-height:1.8}
+.service-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{
+  font-size:11px;font-weight:500;letter-spacing:.1em;
+  color:var(--gray4);background:var(--gray2);
+  border-radius:100px;padding:5px 14px;
+}
+.tag.accent{color:var(--neon);background:rgba(220,255,0,.08);border:1px solid rgba(220,255,0,.15)}
+.services-cta{text-align:center}
+
+/* ══════════════════════════════════════════
+   ANTES/DEPOIS
+══════════════════════════════════════════ */
+#antes-depois{background:var(--black)}
+.compare-wrap{
+  position:relative;width:100%;max-width:900px;
+  height:480px;
+  margin:0 auto 48px;border-radius:20px;overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,.6);
+  user-select:none;touch-action:none;
+}
+.compare-before{
+  width:100%;height:100%;position:relative;
+}
+.compare-after{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  clip-path:inset(0 50% 0 0);
+  transition:clip-path 0s;
+}
+/* Before/After shared */
+.mock-page{padding:0;font-family:'Poppins',sans-serif;height:100%}
+.compare-before,.compare-after{height:100%}
+.compare-before .mock-page,.compare-after .mock-page{display:flex;flex-direction:column;height:100%}
+/* Before mockup — generic AI site */
+.mock-before{background:#fff;color:#1a1a2e;font-family:'Inter','Segoe UI',sans-serif}
+.mock-before .mock-nav{background:#fff;padding:12px 18px;border-bottom:1px solid #f0f0f5;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.mock-before .mock-nav-brand{font-size:14px;font-weight:700;color:#5b21b6;letter-spacing:-.01em}
+.mock-before .mock-nav-links{display:flex;gap:14px;font-size:11px;color:#6b7280}
+.mock-before .mock-hero{text-align:center;padding:28px 20px 20px;background:linear-gradient(135deg,#faf5ff 0%,#f0f4ff 100%);flex-shrink:0}
+.mock-before .mock-hero-badge{display:inline-block;background:#ede9fe;color:#7c3aed;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:100px;padding:3px 10px;margin-bottom:10px}
+.mock-before .mock-hero h3{font-size:17px;font-weight:800;color:#111827;margin-bottom:6px;line-height:1.25;letter-spacing:-.02em}
+.mock-before .mock-hero h3 span{background:linear-gradient(90deg,#7c3aed,#4f46e5);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.mock-before .mock-hero p{font-size:11px;color:#6b7280;margin-bottom:14px;line-height:1.6;max-width:280px;margin-left:auto;margin-right:auto}
+.mock-before .mock-btn-ai{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;font-size:11px;font-weight:600;padding:9px 20px;border-radius:8px;box-shadow:0 4px 12px rgba(124,58,237,.25)}
+.mock-before .mock-btn-ai-sec{display:inline-flex;align-items:center;font-size:11px;color:#7c3aed;margin-left:8px;font-weight:500}
+.mock-before .mock-cards-section{padding:16px 18px;flex:1}
+.mock-before .mock-cards-title{font-size:10px;font-weight:600;color:#9ca3af;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;text-align:center}
+.mock-before .mock-ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mock-before .mock-ai-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.mock-before .mock-ai-icon{width:28px;height:28px;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:center}
+.mock-before .mock-ai-card h4{font-size:11px;font-weight:700;color:#111827;margin-bottom:4px}
+.mock-before .mock-ai-card p{font-size:10px;color:#9ca3af;line-height:1.5}
+.mock-before .mock-ai-footer{background:#f9fafb;border-top:1px solid #f0f0f5;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.mock-before .mock-ai-footer span{font-size:10px;color:#d1d5db}
+.mock-before .mock-ai-footer-cta{font-size:10px;color:#7c3aed;font-weight:600}
+/* After mockup */
+.mock-after{background:#0d0d0d;color:#f2f2f0;display:flex;flex-direction:column;height:100%;overflow:hidden}
+.mock-after .mock-nav{background:rgba(13,13,13,.95);padding:11px 18px;border-bottom:1px solid #2a2a2a;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.mock-after .mock-logo-text{font-size:15px;font-weight:800;letter-spacing:-.02em;color:#fff;position:relative;display:inline-block}
+.mock-after .mock-logo-text::after{content:'';position:absolute;left:-2px;right:-2px;top:50%;height:1.5px;background:#DCFF00;transform:rotate(-22deg);transform-origin:left center;box-shadow:0 0 6px #DCFF00}
+.mock-after .mock-nav-cta{background:#DCFF00;color:#0d0d0d;font-size:10px;font-weight:700;padding:5px 14px;border-radius:100px;white-space:nowrap}
+.mock-after .mock-hero{padding:18px 18px 14px;flex-shrink:0;position:relative}
+.mock-after .mock-badge{display:inline-block;background:rgba(220,255,0,.1);border:1px solid rgba(220,255,0,.2);color:#DCFF00;font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border-radius:100px;padding:3px 10px;margin-bottom:10px}
+.mock-after .mock-hero h3{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-bottom:7px}
+.mock-after .mock-hero h3 em{font-style:normal;color:#DCFF00}
+.mock-after .mock-hero p{font-size:10px;color:#555;margin-bottom:12px;line-height:1.6}
+.mock-after .mock-btn{display:inline-flex;align-items:center;gap:5px;background:#DCFF00;color:#0d0d0d;font-size:10px;font-weight:700;padding:8px 16px;border-radius:100px}
+.mock-after .mock-stats{display:flex;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;flex-shrink:0}
+.mock-after .mock-stat{flex:1;padding:10px 14px;text-align:center;border-right:1px solid #1a1a1a}
+.mock-after .mock-stat:last-child{border-right:none}
+.mock-after .mock-stat-n{font-size:14px;font-weight:800;color:#DCFF00;line-height:1}
+.mock-after .mock-stat-l{font-size:9px;color:#444;margin-top:2px}
+.mock-after .mock-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 18px;flex:1;align-content:start}
+.mock-after .mock-card{background:#111;border:1px solid #1e1e1e;border-radius:10px;padding:12px;display:flex;align-items:flex-start;gap:10px}
+.mock-after .mock-card-icon{width:28px;height:28px;background:rgba(220,255,0,.07);border:1px solid rgba(220,255,0,.12);border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.mock-after .mock-card h4{font-size:10px;font-weight:700;margin-bottom:3px;color:#e0e0e0}
+.mock-after .mock-card p{font-size:9px;color:#444;line-height:1.5}
+.mock-after .mock-footer{background:#080808;border-top:1px solid #1a1a1a;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;margin-top:auto}
+.mock-after .mock-footer-logo{font-size:11px;font-weight:700;color:#333;letter-spacing:-.01em}
+.mock-after .mock-footer-wa{display:inline-flex;align-items:center;gap:5px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.2);color:#25D366;font-size:9px;font-weight:600;padding:4px 10px;border-radius:100px}
+/* Divider */
+.compare-handle{
+  position:absolute;top:0;bottom:0;left:50%;
+  width:3px;background:var(--neon);
+  box-shadow:0 0 16px var(--neon),0 0 32px rgba(220,255,0,.3);
+  transform:translateX(-50%);
+  cursor:ew-resize;z-index:10;
+}
+.compare-handle::before{
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:44px;height:44px;border-radius:50%;
+  background:var(--neon);
+  box-shadow:0 0 0 3px rgba(220,255,0,.2),0 4px 16px rgba(0,0,0,.4);
+  display:flex;align-items:center;justify-content:center;
+}
+.compare-handle::after{
+  content:'◀ ▶';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-size:12px;color:var(--black);font-weight:700;
+  pointer-events:none;letter-spacing:-.05em;
+}
+.compare-labels{
+  display:flex;justify-content:space-between;
+  margin-top:16px;padding:0 4px;
+}
+.compare-lbl{
+  font-size:11px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gray4);
+  display:flex;align-items:center;gap:8px;
+}
+.compare-lbl.after-lbl{color:var(--neon)}
+.antes-depois-cta{text-align:center;margin-top:48px}
+
+/* ══════════════════════════════════════════
+   DIFERENCIAIS
+══════════════════════════════════════════ */
+#diferenciais{background:var(--gray1)}
+.diferenciais-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2px;margin-bottom:56px;
+  border-radius:20px;overflow:hidden;
+  border:1px solid var(--gray2);
+}
+.diferencial-item{
+  background:var(--black);padding:40px 32px;
+  position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.diferencial-item:hover{background:#111}
+.diferencial-item::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:2px;background:var(--gray2);
+  transition:background .3s;
+}
+.diferencial-item:hover::before{background:var(--neon)}
+.di-number{
+  font-size:11px;font-weight:600;letter-spacing:.2em;
+  color:var(--gray3);margin-bottom:20px;
+}
+.di-icon{
+  width:48px;height:48px;background:rgba(220,255,0,.06);
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;border:1px solid rgba(220,255,0,.1);
+}
+.di-icon svg{stroke:var(--neon)}
+.diferencial-item h3{font-size:17px;font-weight:700;margin-bottom:10px;letter-spacing:-.01em}
+.diferencial-item p{font-size:13px;color:var(--gray4);line-height:1.7}
+.diferenciais-cta{text-align:center}
+
+/* ══════════════════════════════════════════
+   PORTFOLIO
+══════════════════════════════════════════ */
+#portfolio{background:var(--black)}
+.portfolio-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;margin-bottom:48px;
+}
+.portfolio-card{
+  position:relative;border-radius:16px;overflow:hidden;
+  border:1px solid var(--gray2);background:var(--gray1);
+  transition:transform .3s,border-color .3s;
+  display:block;
+}
+.portfolio-card:hover{transform:translateY(-4px);border-color:rgba(220,255,0,.2)}
+.pc-preview{
+  height:240px;overflow:hidden;position:relative;
+  background:var(--gray2);
+}
+.pc-iframe-wrap{
+  position:absolute;inset:0;overflow:hidden;
+}
+.pc-iframe{
+  position:absolute;top:0;left:0;
+  width:1280px;height:800px;
+  transform:scale(0.295);
+  transform-origin:top left;
+  border:none;pointer-events:none;
+  background:#fff;
+}
+.pc-preview .pc-placeholder{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;opacity:.4;
+}
+.pc-body{padding:20px 22px 24px}
+.pc-category{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--neon);margin-bottom:8px}
+.pc-title{font-size:17px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+.pc-desc{font-size:13px;color:var(--gray5);line-height:1.6}
+.pc-soon{
+  position:absolute;top:14px;right:14px;
+  background:var(--gray2);font-size:10px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gray4);padding:5px 12px;border-radius:100px;
+}
+/* Lumina mock */
+.mock-lumina{
+  background:#f9f5f0;font-family:'Poppins',sans-serif;
+  display:flex;flex-direction:column;height:100%;overflow:hidden;
+}
+.lm-nav{
+  background:#fff;padding:11px 18px;border-bottom:1px solid #ede8e2;
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+}
+.lm-logo{display:flex;flex-direction:column;line-height:1}
+.lm-logo-name{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#1a1614}
+.lm-logo-sub{font-size:8px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:#b8a99a}
+.lm-nav-links{display:flex;gap:14px;font-size:10px;color:#9e8e82}
+.lm-nav-cta{background:#1a1614;color:#f9f5f0;font-size:10px;font-weight:600;letter-spacing:.12em;padding:6px 14px;border-radius:100px}
+.lm-hero{
+  background:linear-gradient(160deg,#1a1614 0%,#2e201a 100%);
+  padding:22px 20px 18px;flex-shrink:0;position:relative;overflow:hidden;
+}
+.lm-hero::before{
+  content:'';position:absolute;right:-30px;top:-30px;
+  width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,168,120,.18) 0%,transparent 70%);
+}
+.lm-hero-badge{
+  display:inline-block;background:rgba(212,168,120,.12);
+  border:1px solid rgba(212,168,120,.25);color:#d4a878;
+  font-size:8px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  border-radius:100px;padding:3px 10px;margin-bottom:10px;
+}
+.lm-hero h3{
+  font-size:17px;font-weight:800;color:#f9f5f0;
+  letter-spacing:-.02em;line-height:1.2;margin-bottom:6px;
+}
+.lm-hero h3 em{font-style:normal;color:#d4a878}
+.lm-hero p{font-size:10px;color:rgba(249,245,240,.45);line-height:1.6;margin-bottom:14px}
+.lm-hero-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#d4a878;color:#1a1614;
+  font-size:10px;font-weight:700;letter-spacing:.08em;
+  padding:8px 16px;border-radius:100px;
+}
+.lm-services{padding:14px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1}
+.lm-svc{background:#fff;border-radius:10px;padding:12px 10px;border:1px solid #ede8e2;text-align:center}
+.lm-svc-dot{width:28px;height:28px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
+.lm-svc h4{font-size:10px;font-weight:700;color:#1a1614;margin-bottom:3px}
+.lm-svc p{font-size:9px;color:#b8a99a;line-height:1.4}
+.portfolio-cta{text-align:center}
+
+/* ══════════════════════════════════════════
+   DEPOIMENTOS
+══════════════════════════════════════════ */
+#depoimentos{background:var(--gray1)}
+.testimonials-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;margin-bottom:48px;
+}
+.testimonial-card{
+  background:var(--black);border:1px solid var(--gray2);
+  border-radius:16px;padding:32px;
+  position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s;
+}
+.testimonial-card:hover{border-color:rgba(220,255,0,.2);transform:translateY(-4px)}
+.testimonial-card::before{
+  content:'"';position:absolute;top:-10px;left:20px;
+  font-size:120px;font-weight:900;color:var(--gray2);
+  line-height:1;pointer-events:none;letter-spacing:-.05em;
+}
+.tc-stars{display:flex;gap:4px;margin-bottom:20px}
+.tc-stars span{color:var(--neon);font-size:14px}
+.tc-text{font-size:14px;color:var(--gray5);line-height:1.8;margin-bottom:24px;position:relative;z-index:1}
+.tc-author{display:flex;align-items:center;gap:14px}
+.tc-avatar{
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:800;color:var(--black);
+  flex-shrink:0;
+}
+.tc-name{font-size:14px;font-weight:600;color:var(--white)}
+.tc-role{font-size:12px;color:var(--gray4)}
+.depoimentos-cta{text-align:center}
+
+/* ══════════════════════════════════════════
+   CTA FINAL
+══════════════════════════════════════════ */
+#contato{
+  background:var(--black);
+  position:relative;overflow:hidden;
+}
+#contato::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(220,255,0,.06) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 0%, rgba(74,0,224,.08) 0%, transparent 60%);
+  pointer-events:none;
+}
+.cta-final-inner{
+  max-width:var(--max-w);margin:0 auto;
+  padding:clamp(80px,10vw,140px) clamp(20px,5vw,60px);
+  text-align:center;position:relative;z-index:1;
+}
+.cta-final-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(220,255,0,.08);border:1px solid rgba(220,255,0,.2);
+  border-radius:100px;padding:6px 16px;
+  font-size:11px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--neon);margin-bottom:28px;
+}
+.cta-final-inner h2{
+  font-size:clamp(36px,5vw,64px);
+  max-width:700px;margin:0 auto 24px;
+}
+.cta-final-inner h2 em{font-style:normal;color:var(--neon)}
+.cta-final-sub{
+  font-size:clamp(16px,1.6vw,18px);color:var(--gray5);
+  font-weight:300;margin-bottom:48px;max-width:480px;margin-left:auto;margin-right:auto;
+}
+.btn-cta-final{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--neon);color:var(--black);
+  font-size:16px;font-weight:800;letter-spacing:.04em;
+  padding:20px 48px;border-radius:100px;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 0 0 0 rgba(220,255,0,.4);
+}
+.btn-cta-final:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 48px rgba(220,255,0,.45);
+}
+.cta-note{margin-top:24px;font-size:12px;color:var(--gray4)}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer{
+  background:var(--gray1);
+  border-top:1px solid var(--gray2);
+  padding:40px clamp(20px,5vw,60px);
+}
+.footer-inner{
+  max-width:var(--max-w);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;flex-wrap:wrap;
+}
+.footer-copy{font-size:12px;color:var(--gray4);letter-spacing:.04em}
+.footer-ig{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.04);border:1px solid var(--gray2);
+  color:var(--gray5);font-size:13px;font-weight:600;
+  padding:10px 22px;border-radius:100px;
+  transition:border-color .2s,color .2s,transform .2s;
+}
+.footer-ig:hover{border-color:var(--gray4);color:var(--white);transform:translateY(-1px)}
+
+/* ══════════════════════════════════════════
+   STICKY WHATSAPP
+══════════════════════════════════════════ */
+#sticky-wa{
+  position:fixed;bottom:28px;right:28px;z-index:9000;
+  display:flex;align-items:center;gap:10px;
+  background:#25D366;color:#fff;
+  font-size:14px;font-weight:700;letter-spacing:.04em;
+  padding:14px 22px 14px 18px;border-radius:100px;
+  box-shadow:0 4px 24px rgba(37,211,102,.4);
+  transition:transform .2s,box-shadow .2s;
+  text-decoration:none;
+}
+#sticky-wa:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(37,211,102,.5)}
+#sticky-wa::before{
+  content:'';position:absolute;inset:0;border-radius:100px;
+  background:#25D366;animation:wa-pulse 2.5s ease-out infinite;z-index:-1;
+}
+@keyframes wa-pulse{
+  0%{transform:scale(1);opacity:.7}
+  70%{transform:scale(1.3);opacity:0}
+  100%{transform:scale(1.3);opacity:0}
+}
+
+/* ══════════════════════════════════════════
+   SCROLL ANIMATIONS
+══════════════════════════════════════════ */
+.reveal{
+  opacity:0;transform:translateY(32px);
+  transition:opacity .7s var(--ease),transform .7s var(--ease);
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{
+  opacity:0;transform:translateX(-32px);
+  transition:opacity .7s var(--ease),transform .7s var(--ease);
+}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{
+  opacity:0;transform:translateX(32px);
+  transition:opacity .7s var(--ease),transform .7s var(--ease);
+}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+[data-delay="1"]{transition-delay:.1s}
+[data-delay="2"]{transition-delay:.2s}
+[data-delay="3"]{transition-delay:.3s}
+[data-delay="4"]{transition-delay:.4s}
+[data-delay="5"]{transition-delay:.5s}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .diferenciais-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ── TABLET ── */
+@media(max-width:900px){
+  /* Nav */
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .mobile-menu{display:flex}
+
+  /* Hero */
+  .hero-inner{
+    grid-template-columns:1fr;
+    text-align:left;
+    gap:0;
+    padding-top:calc(var(--nav-h) + 48px);
+    padding-bottom:64px;
+  }
+  .hero-visual{display:none}
+  .hero-text{max-width:100%}
+  .hero-sub{max-width:520px}
+  .hero-actions{justify-content:flex-start;flex-wrap:wrap}
+  .hero-stats{justify-content:flex-start;gap:40px}
+
+  /* Sections */
+  .services-grid{grid-template-columns:1fr}
+  .portfolio-grid{grid-template-columns:1fr 1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .diferenciais-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ── MOBILE ── */
+@media(max-width:600px){
+  /* Hero */
+  .hero-inner{
+    padding-top:calc(var(--nav-h) + 36px);
+    padding-bottom:52px;
+    padding-left:20px;
+    padding-right:20px;
+  }
+  .hero-badge{font-size:10px;padding:5px 12px}
+  h1{font-size:clamp(32px,9vw,44px);letter-spacing:-.03em}
+  .hero-sub{font-size:15px;margin-bottom:28px}
+  .hero-actions{flex-direction:column;align-items:stretch;gap:12px}
+  .btn-primary{justify-content:center;font-size:14px;padding:16px 24px}
+  .btn-secondary{justify-content:center;font-size:13px;padding:14px 24px}
+  .hero-stats{
+    gap:0;margin-top:36px;padding-top:24px;
+    display:grid;grid-template-columns:repeat(3,1fr);
+    text-align:center;
+  }
+  .stat{padding:0 8px;border-right:1px solid var(--gray2)}
+  .stat:last-child{border-right:none}
+  .stat-n{font-size:20px}
+  .stat-l{font-size:11px}
+
+  /* Sections padding */
+  section{padding:64px 20px}
+
+  /* Diferenciais */
+  .diferenciais-grid{grid-template-columns:1fr}
+  .diferencial-item{padding:28px 24px}
+
+  /* Portfolio */
+  .portfolio-grid{grid-template-columns:1fr}
+
+  /* Before/after */
+  .compare-wrap{height:380px}
+  .compare-handle::after{font-size:11px}
+
+  /* Depoimentos */
+  .testimonials-grid{grid-template-columns:1fr}
+
+  /* CTA final */
+  .btn-cta-final{font-size:14px;padding:16px 28px;width:100%;justify-content:center}
+
+  /* Footer */
+  .footer-inner{flex-direction:column;align-items:center;text-align:center;gap:16px}
+
+  /* Sticky WA */
+  #sticky-wa span.wa-label{display:none}
+  #sticky-wa{padding:16px;bottom:20px;right:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav id="nav" role="navigation" aria-label="Menu principal">
+  <div class="nav-inner">
+    <a href="#hero" class="logo" aria-label="Lux Dev Studio">
+      <span class="logo-lux" style="--lux-fs:30px">LUX</span>
+      <span class="logo-divider"></span>
+      <span class="logo-wordmark">
+        <span class="logo-dev">Dev</span>
+        <span class="logo-sep"></span>
+        <span class="logo-studio">Studio</span>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a href="https://wa.me/5547996740614?text=Ol%C3%A1%21%20Gostaria%20de%20realizar%20um%20or%C3%A7amento%20com%20a%20equipe%20da%20Lux" target="_blank" rel="noopener noreferrer" class="nav-cta">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.117 1.523 5.849L.057 23.886a.75.75 0 00.932.931l6.091-1.458A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.75 9.75 0 012.25 12 9.75 9.75 0 0112 2.25 9.75 9.75 0 0121.75 12 9.75 9.75 0 0112 21.75z"/></svg>
+      Orçamento
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Menu mobile">
+  <a href="#servicos">Serviços</a>
+  <a href="#portfolio">Portfólio</a>
+  <a href="#depoimentos">Depoimentos</a>
+  <a href="#contato">Contato</a>
+  <a href="https://wa.me/5547996740614?text=Ol%C3%A1%21%20Gostaria%20de%20realizar%20um%20or%C3%A7amento%20com%20a%20equipe%20da%20Lux" target="_blank" rel="noopener noreferrer" class="nav-cta">Solicitar orçamento</a>
+</div>
+
+<!-- HERO -->
+<section id="hero" aria-label="Início">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge reveal">
+        Design · Conversão · WhatsApp
+      </div>
+      <h1 class="reveal" data-delay="1">
+        Seu negócio merece uma página que <em>realmente converte</em>
+      </h1>
+      <p class="hero-sub reveal" data-delay="2">
+        Landing pages e sites para MEIs e pequenas empresas — design exclusivo, mensagem clara e CTA no ponto certo para gerar mais contatos no WhatsApp.
+      </p>
+      <div class="hero-actions reveal" data-delay="3">
+        <a href="https://wa.me/5547996740614?text=Ol%C3%A1%21%20Gostaria%20de%20realizar%20um%20or%C3%A7amento%20com%20a%20equipe%20da%20Lux" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.117 1.523 5.849L.057 23.886a.75.75 0 00.932.931l6.091-1.458A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.75 9.75 0 012.25 12 9.75 9.75 0 0112 2.25 9.75 9.75 0 0121.75 12 9.75 9.75 0 0112 21.75z"/></svg>
+          Solicitar orçamento no WhatsApp
+        </a>
+        <a href="#portfolio" class="btn-secondary">
+          Ver portfólio
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero-stats reveal" data-delay="4">
+        <div class="stat">
+          <span class="stat-n">100%</span>
+          <span class="stat-l">Responsivo</span>
+        </div>
+        <div class="stat">
+          <span class="stat-n">+3×</span>
+          <span class="stat-l">Mais contatos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-n">7 dias</span>
+          <span class="stat-l">Entrega rápida</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual reveal-right" data-delay="2">
+      <div class="hero-card">
+        <div class="hc-header">
+          <div class="hc-dots"><span></span><span></span><span></span></div>
+          <div class="hc-label">Dashboard · Lux Dev</div>
+        </div>
+        <div class="hc-metric">
+          <div>
+            <div class="hc-metric-val">+284%</div>
+            <div style="font-size:11px;color:var(--gray5);margin-top:4px">contatos via WhatsApp</div>
+          </div>
+          <div class="hc-metric-lbl">vs. página<br>anterior</div>
+        </div>
+        <div class="hc-bar-row">
+          <div class="hc-bar">
+            <div class="hc-bar-top"><span>Conversão</span><span style="color:var(--neon)">8.4%</span></div>
+            <div class="hc-bar-track"><div class="hc-bar-fill" style="width:84%"></div></div>
+          </div>
+          <div class="hc-bar">
+            <div class="hc-bar-top"><span>Tempo na página</span><span style="color:var(--neon)">3m 12s</span></div>
+            <div class="hc-bar-track"><div class="hc-bar-fill" style="width:64%"></div></div>
+          </div>
+          <div class="hc-bar">
+            <div class="hc-bar-top"><span>Mobile</span><span style="color:var(--neon)">91%</span></div>
+            <div class="hc-bar-track"><div class="hc-bar-fill" style="width:91%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-accent-line" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" aria-labelledby="servicos-h2">
+  <div class="section-inner">
+    <div class="section-label reveal">O que fazemos</div>
+    <h2 id="servicos-h2" class="reveal" data-delay="1">Soluções digitais que<br>geram resultado</h2>
+    <p class="section-desc reveal" data-delay="2">Cada projeto é desenvolvido com foco em conversão, clareza e presença profissional para o seu negócio.</p>
+    <div class="services-grid">
+      <div class="service-card reveal" data-delay="1">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DCFF00" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Landing Pages</h3>
+        <p>Páginas criadas para converter visitantes em contatos reais no WhatsApp. Hierarquia visual clara, CTA estratégico e design que transmite confiança desde o primeiro scroll.</p>
+        <div class="service-tags">
+          <span class="tag accent">Alta conversão</span>
+          <span class="tag">WhatsApp integrado</span>
+          <span class="tag">Mobile-first</span>
+          <span class="tag">Entrega em 7 dias</span>
+        </div>
+      </div>
+      <div class="service-card reveal" data-delay="2">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DCFF00" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </div>
+        <h3>Sites Institucionais</h3>
+        <p>Presença online profissional que transmite credibilidade e autoridade para seu negócio. Design exclusivo, conteúdo estratégico e experiência impecável em todos os dispositivos.</p>
+        <div class="service-tags">
+          <span class="tag accent">Credibilidade</span>
+          <span class="tag">Multi-página</span>
+          <span class="tag">SEO básico</span>
+          <span class="tag">Responsivo</span>
+        </div>
+      </div>
+    </div>
+    <div class="services-cta reveal" data-delay="3">
+      <a href="https://wa.me/5547996740614?text=Ol%C3%A1%21%20Gostaria%20de%20realizar%20um%20or%C3%A7amento%20com%20a%20equipe%20da%20Lux" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.117 1.523 5.849L.057 23.886a.75.75 0 00.932.931l6.091-1.458A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.75 9.75 0 012.25 12 9.75 9.75 0 0112 2.25 9.75 9.75 0 0121.75 12 9.75 9.75 0 0112 21.75z"/></svg>
+        Quero uma landing que converte
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ANTES E DEPOIS -->
+<section id="antes-depois" aria-labelledby="antes-depois-h2">
+  <div class="section-inner">
+    <div class="section-label reveal">Transformação visual</div>
+    <h2 id="antes-depois-h2" class="reveal" data-delay="1">A diferença que um design<br>profissional faz</h2>
+    <p class="section-desc reveal" data-delay="2">Arraste o controle para comparar uma página genérica com o padrão Lux Dev Studio.</p>
+    <div class="compare-wrap reveal" data-delay="3" id="compare-wrap">
+      <!-- BEFORE -->
+      <div class="compare-before">
+        <div class="mock-page mock-before">
+          <div class="mock-nav">
+            <span class="mock-nav-brand">LuxDev Studio</span>
+            <div class="mock-nav-links"><span>Início</span><span>Serviços</span><span>Contato</span></div>
+          </div>
+          <div class="mock-hero">
+            <div class="mock-hero-badge">✦ Agência Digital</div>
+            <h3>Transforme sua<br><span>presença online</span></h3>
+            <p>Criamos sites e landing pages para pequenas empresas e MEIs que querem crescer no digital.</p>
+            <div>
+              <div class="mock-btn-ai">Começar agora →</div>
+              <span class="mock-btn-ai-sec">Ver portfólio</span>
+            </div>
+          </div>
+          <div class="mock-cards-section">
+            <div class="mock-cards-title">O que oferecemos</div>
+            <div class="mock-ai-grid">
+              <div class="mock-ai-card">
+                <div class="mock-ai-icon" style="background:#f3e8ff">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>
+                </div>
+                <h4>Landing Pages</h4>
+                <p>Páginas de alta conversão para seu negócio.</p>
+              </div>
+              <div class="mock-ai-card">
+                <div class="mock-ai-icon" style="background:#eff6ff">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                </div>
+                <h4>Sites Institucionais</h4>
+                <p>Presença profissional na internet.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mock-ai-footer">
+            <span>© 2025 LuxDev Studio</span>
+            <span class="mock-ai-footer-cta">Solicitar orçamento →</span>
+          </div>
+        </div>
+      </div>
+      <!-- AFTER -->
+      <div class="compare-after" id="compare-after">
+        <div class="mock-page mock-after">
+          <div class="mock-nav">
+            <span class="mock-logo-text">LUX</span>
+            <div class="mock-nav-cta">WhatsApp</div>
+          </div>
+          <div class="mock-hero">
+            <div class="mock-badge">Design · Conversão</div>
+            <h3>Seu negócio precisa de uma página que <em>converte</em></h3>
+            <p>Design exclusivo, mensagem clara e CTA no ponto certo.</p>
+            <div class="mock-btn">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+              Solicitar orçamento
+            </div>
+          </div>
+          <div class="mock-stats">
+            <div class="mock-stat"><div class="mock-stat-n">+3×</div><div class="mock-stat-l">mais contatos</div></div>
+            <div class="mock-stat"><div class="mock-stat-n">7d</div><div class="mock-stat-l">entrega</div></div>
+            <div class="mock-stat"><div class="mock-stat-n">100%</div><div class="mock-stat-l">responsivo</div></div>
+          </div>
+          <div class="mock-cards">
+            <div class="mock-card">
+              <div class="mock-card-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#DCFF00" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/></svg></div>
+              <div><h4>Landing Pages</h4><p>Foco em conversão e WhatsApp</p></div>
+            </div>
+            <div class="mock-card">
+              <div class="mock-card-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#DCFF00" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+              <div><h4>Sites Institucionais</h4><p>Credibilidade e autoridade</p></div>
+            </div>
+          </div>
+          <div class="mock-footer">
+            <span class="mock-footer-logo">Lux Dev Studio</span>
+            <span class="mock-footer-wa">
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+              WhatsApp
+            </span>
+          </div>
+        </div>
+      </div>
+      <!-- HANDLE -->
+      <div class="compare-handle" id="compare-handle" role="slider" aria-label="Comparar antes e depois" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+    <div class="compare-labels reveal" data-delay="4">
+      <span class="compare-lbl">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        Antes — Página genérica
+      </span>
+      <span class="compare-lbl after-lbl">
+        Depois — Padrão Lux Dev
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#DCFF00" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      </span>
+    </div>
+    <div class="antes-depois-cta reveal" data-delay="5">
+      <a href="https://wa.me/5547996740614?text=Ol%C3%A1%21%20Gostaria%20de%20realizar%20um%20or%C3%A7amento%20com%20a%20equipe%20da%20Lux" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.117 1.523 5.849L.057 23.886a.75.75 0 00.932.931l6.091-1.458A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.75 9.75 0 012.25 12 9.75 9.75 0 0112 2.25 9.75 9.75 0 0121.75 12 9.75 9.75 0 0112 21.75z"/></svg>
+        Quero elevar o nível do meu site
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais" aria-labelledby="diferenciais-h2">
+  <div class="section-inner">
+    <div class="section-label reveal">Por que a Lux</div>
+    <h2 id="diferenciais-h2" class="reveal" data-delay="1">O que nos torna<br>a escolha certa</h2>
+    <p class="section-desc reveal" data-delay="2">Cada detalhe do nosso processo é pensado para que você tenha o melhor resultado possível.</p>
+    <div class="diferenciais-grid">
+      <div class="diferencial-item reveal" data-delay="1">
+        <div class="di-number">01</div>
+        <div class="di-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.2 10.82a19.79 19.79 0 01-3.07-8.67A2 2 0 012.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.29 6.29l1.27-.45a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="#DCFF00"/></svg>
+        </div>
+        <h3>Foco em Conversão</h3>
+        <p>Cada elemento da página é estrategicamente posicionado para transformar visitantes em contatos qualificados no WhatsApp.</p>
+      </div>
+      <div class="diferencial-item reveal" data-delay="2">
+        <div class="di-number">02</div>
+        <div class="di-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#DCFF00"/></svg>
+        </div>
+        <h3>Design Exclusivo</h3>
+        <p>Nenhum template genérico. Cada projeto é criado do zero, com identidade visual alinhada ao seu negócio e ao seu público.</p>
+      </div>
+      <div class="diferencial-item reveal" data-delay="3">
+        <div class="di-number">03</div>
+        <div class="di-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10" stroke="#DCFF00"/><polyline points="12 6 12 12 16 14" stroke="#DCFF00"/></svg>
+        </div>
+        <h3>Entrega Rápida</h3>
+        <p>Landing pages entregues em até 7 dias úteis. Seu negócio começa a gerar contatos sem esperar meses por um resultado.</p>
+      </div>
+      <div class="diferencial-item reveal" data-delay="4">
+        <div class="di-number">04</div>
+        <div class="di-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="#DCFF00"/><circle cx="9" cy="7" r="4" stroke="#DCFF00"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="#DCFF00"/></svg>
+        </div>
+        <h3>Suporte Real</h3>
+        <p>Atendimento direto com quem fez o projeto. Ajustes rápidos, respostas no WhatsApp e parceria além da entrega.</p>
+      </div>
+    </div>
+    <div class="diferenciais-cta reveal" data-delay="5">
+      <a href="https://wa.me/5547996740614?text=Ol%C3%A1%21%20Gostaria%20de%20realizar%20um%20or%C3%A7amento%20com%20a%20equipe%20da%20Lux" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.117 1.523 5.849L.057 23.886a.75.75 0 00.932.931l6.091-1.458A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.75 9.75 0 012.25 12 9.75 9.75 0 0112 2.25 9.75 9.75 0 0121.75 12 9.75 9.75 0 0112 21.75z"/></svg>
+        Falar com a Lux Dev Studio
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" aria-labelledby="portfolio-h2">
+  <div class="section-inner">
+    <div class="section-label reveal">Portfólio</div>
+    <h2 id="portfolio-h2" class="reveal" data-delay="1">Projetos que falam<br>por si mesmos</h2>
+    <p class="section-desc reveal" data-delay="2">Cada projeto é desenvolvido com atenção aos detalhes e foco no objetivo do cliente.</p>
+    <div class="portfolio-grid">
+      <div class="portfolio-card reveal" data-delay="1">
+        <div class="pc-preview">
+          <div class="pc-iframe-wrap">
+            <iframe src="https://dorado-advogados.lovable.app/" class="pc-iframe" scrolling="no" loading="lazy" title="Dorado Advogados"></iframe>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-category">Advocacia</div>
+          <div class="pc-title">Dorado Advogados</div>
+          <div class="pc-desc">Site institucional com design premium, focado em transmitir autoridade e gerar leads qualificados.</div>
+        </div>
+      </div>
+      <div class="portfolio-card reveal" data-delay="2">
+        <div class="pc-preview">
+          <div class="pc-iframe-wrap">
+            <iframe src="https://www.greenspaceeventos.com.br/" class="pc-iframe" scrolling="no" loading="lazy" title="Green Space Eventos"></iframe>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-category">Eventos</div>
+          <div class="pc-title">Green Space Eventos</div>
+          <div class="pc-desc">Landing page criada para apresentar o espaço e converter visitas em contatos diretos no WhatsApp.</div>
+        </div>
+      </div>
+      <div class="portfolio-card reveal" data-delay="3">
+        <div class="pc-preview">
+          <div class="mock-lumina">
+            <div class="lm-nav">
+              <div class="lm-logo">
+                <span class="lm-logo-name">Lumina</span>
+                <span class="lm-logo-sub">Estética &amp; Bem-estar</span>
+              </div>
+              <div class="lm-nav-links"><span>Serviços</span><span>Sobre</span></div>
+              <div class="lm-nav-cta">Agendar</div>
+            </div>
+            <div class="lm-hero">
+              <div class="lm-hero-badge">✦ Clínica Premium</div>
+              <h3>Realce sua beleza<br><em>com quem entende</em></h3>
+              <p>Tratamentos exclusivos para quem busca resultado de verdade.</p>
+              <div class="lm-hero-btn">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+                Falar no WhatsApp
+              </div>
+            </div>
+            <div class="lm-services">
+              <div class="lm-svc">
+                <div class="lm-svc-dot" style="background:#fdf0e8">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#d4a878" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg>
+                </div>
+                <h4>Skincare</h4>
+                <p>Protocolos personalizados</p>
+              </div>
+              <div class="lm-svc">
+                <div class="lm-svc-dot" style="background:#f0f5f0">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7a9e7e" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                </div>
+                <h4>Relaxamento</h4>
+                <p>Massagem e terapias</p>
+              </div>
+              <div class="lm-svc">
+                <div class="lm-svc-dot" style="background:#f0f0f8">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8888cc" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <h4>Estética</h4>
+                <p>Resultados visíveis</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-category">Estética &amp; Bem-estar</div>
+          <div class="pc-title">Lumina Estética</div>
+          <div class="pc-desc">Landing page elegante criada para converter visitas em agendamentos diretos no WhatsApp.</div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-cta reveal" data-delay="4">
+      <a href="https://wa.me/5547996740614?text=Ol%C3%A1%21%20Gostaria%20de%20realizar%20um%20or%C3%A7amento%20com%20a%20equipe%20da%20Lux" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.117 1.523 5.849L.057 23.886a.75.75 0 00.932.931l6.091-1.458A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.75 9.75 0 012.25 12 9.75 9.75 0 0112 2.25 9.75 9.75 0 0121.75 12 9.75 9.75 0 0112 21.75z"/></svg>
+        Quero um projeto nesse padrão
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos" aria-labelledby="depoimentos-h2">
+  <div class="section-inner">
+    <div class="section-label reveal">Prova social</div>
+    <h2 id="depoimentos-h2" class="reveal" data-delay="1">O que nossos clientes<br>estão dizendo</h2>
+    <p class="section-desc reveal" data-delay="2">Resultados reais de quem apostou em um design profissional.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal" data-delay="1">
+        <div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="tc-text">"A página ficou muito mais profissional e as pessoas começaram a chamar no WhatsApp com bem mais frequência. A comunicação foi direta e a entrega, rápida."</p>
+        <div class="tc-author">
+          <div class="tc-avatar" style="background:var(--neon)">C</div>
+          <div>
+            <div class="tc-name">Camila R.</div>
+            <div class="tc-role">Comércio local</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" data-delay="2">
+        <div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="tc-text">"Eu precisava de uma presença online que passasse confiança. O resultado ficou acima do esperado: design limpo, mensagem clara e um site que realmente representa meu negócio."</p>
+        <div class="tc-author">
+          <div class="tc-avatar" style="background:var(--purple)">R</div>
+          <div>
+            <div class="tc-name">Rafael M.</div>
+            <div class="tc-role">Prestador de serviços</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" data-delay="3">
+        <div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="tc-text">"O suporte foi o diferencial. Sempre que pedi ajuste, responderam rápido e com solução. Hoje a landing é meu principal canal de contato com novos clientes."</p>
+        <div class="tc-author">
+          <div class="tc-avatar" style="background:#e040fb">J</div>
+          <div>
+            <div class="tc-name">Juliana S.</div>
+            <div class="tc-role">Empresa de eventos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="depoimentos-cta reveal" data-delay="4">
+      <a href="https://wa.me/5547996740614?text=Ol%C3%A1%21%20Gostaria%20de%20realizar%20um%20or%C3%A7amento%20com%20a%20equipe%20da%20Lux" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.117 1.523 5.849L.057 23.886a.75.75 0 00.932.931l6.091-1.458A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.75 9.75 0 012.25 12 9.75 9.75 0 0112 2.25 9.75 9.75 0 0121.75 12 9.75 9.75 0 0112 21.75z"/></svg>
+        Quero resultados assim também
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="contato" aria-labelledby="contato-h2">
+  <div class="cta-final-inner">
+    <div class="cta-final-badge reveal">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="#DCFF00"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.117 1.523 5.849L.057 23.886a.75.75 0 00.932.931l6.091-1.458A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.75 9.75 0 012.25 12 9.75 9.75 0 0112 2.25 9.75 9.75 0 0121.75 12 9.75 9.75 0 0112 21.75z"/></svg>
+      Atendimento via WhatsApp
+    </div>
+    <h2 id="contato-h2" class="reveal" data-delay="1">Pronto para ter uma página que<br><em>gera resultados de verdade?</em></h2>
+    <p class="cta-final-sub reveal" data-delay="2">Orçamento personalizado, sem compromisso. Resposta rápida no WhatsApp.</p>
+    <a href="https://wa.me/5547996740614?text=Ol%C3%A1%21%20Gostaria%20de%20realizar%20um%20or%C3%A7amento%20com%20a%20equipe%20da%20Lux" target="_blank" rel="noopener noreferrer" class="btn-cta-final reveal" data-delay="3">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.117 1.523 5.849L.057 23.886a.75.75 0 00.932.931l6.091-1.458A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.75 9.75 0 012.25 12 9.75 9.75 0 0112 2.25 9.75 9.75 0 0121.75 12 9.75 9.75 0 0112 21.75z"/></svg>
+      Chamar no WhatsApp agora
+    </a>
+    <p class="cta-note reveal" data-delay="4">Blumenau, SC · Atendemos todo o Brasil</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer aria-label="Rodapé">
+  <div class="footer-inner">
+    <a href="#hero" class="logo" aria-label="Lux Dev Studio">
+      <span class="logo-lux" style="--lux-fs:24px">LUX</span>
+      <span class="logo-divider" style="height:36px"></span>
+      <span class="logo-wordmark">
+        <span class="logo-dev">Dev</span>
+        <span class="logo-sep"></span>
+        <span class="logo-studio">Studio</span>
+      </span>
+    </a>
+    <a href="https://instagram.com/luxdev.studio" target="_blank" rel="noopener noreferrer" class="footer-ig">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      @luxdev.studio
+    </a>
+    <span class="footer-copy">© 2025 Lux Dev Studio</span>
+  </div>
+</footer>
+
+<!-- STICKY WHATSAPP -->
+<a id="sticky-wa" href="https://wa.me/5547996740614?text=Ol%C3%A1%21%20Gostaria%20de%20realizar%20um%20or%C3%A7amento%20com%20a%20equipe%20da%20Lux" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.117 1.523 5.849L.057 23.886a.75.75 0 00.932.931l6.091-1.458A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.75 9.75 0 012.25 12 9.75 9.75 0 0112 2.25 9.75 9.75 0 0121.75 12 9.75 9.75 0 0112 21.75z"/></svg>
+  <span class="wa-label">WhatsApp</span>
+</a>
+
+<script>
+/* ══════════════════════════════════════════
+   CURSOR
+══════════════════════════════════════════ */
+const dot = document.getElementById('cur-dot');
+const ring = document.getElementById('cur-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+
+(function trackCursor() {
+  dot.style.transform  = `translate(${mx - 3.5}px,${my - 3.5}px)`;
+  rx += (mx - rx) * .13; ry += (my - ry) * .13;
+  ring.style.transform = `translate(${rx - 17}px,${ry - 17}px)`;
+  requestAnimationFrame(trackCursor);
+})();
+
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+});
+
+/* ══════════════════════════════════════════
+   NAV SCROLL
+══════════════════════════════════════════ */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+/* ══════════════════════════════════════════
+   MOBILE MENU
+══════════════════════════════════════════ */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+
+hamburger.addEventListener('click', () => {
+  const open = hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open', open);
+  hamburger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', false);
+    document.body.style.overflow = '';
+  });
+});
+
+/* ══════════════════════════════════════════
+   CANVAS HERO
+══════════════════════════════════════════ */
+(function initCanvas() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, gridCache, lineT = 0;
+  const particles = [];
+
+  function resize() {
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+    buildGrid(); rebuildParticles();
+  }
+
+  function buildGrid() {
+    const off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const cx = off.getContext('2d');
+    const gs = 72;
+    cx.strokeStyle = 'rgba(255,255,255,.018)';
+    cx.lineWidth = 1;
+    for (let x = 0; x <= W; x += gs) { cx.beginPath(); cx.moveTo(x,0); cx.lineTo(x,H); cx.stroke(); }
+    for (let y = 0; y <= H; y += gs) { cx.beginPath(); cx.moveTo(0,y); cx.lineTo(W,y); cx.stroke(); }
+    const g = cx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.7);
+    g.addColorStop(0,'rgba(13,13,13,0)');
+    g.addColorStop(1,'rgba(13,13,13,.85)');
+    cx.fillStyle = g; cx.fillRect(0,0,W,H);
+    gridCache = off;
+  }
+
+  function rebuildParticles() {
+    particles.length = 0;
+    const count = Math.min(60, Math.floor(W * H / 18000));
+    for (let i = 0; i < count; i++) particles.push(new Particle());
+  }
+
+  class Particle {
+    constructor() { this.reset(true); }
+    reset(init = false) {
+      this.x  = Math.random() * W;
+      this.y  = init ? Math.random() * H : H + 10;
+      this.vy = -(Math.random() * .4 + .15);
+      this.vx = (Math.random() - .5) * .2;
+      this.r  = Math.random() * 1.5 + .5;
+      this.a  = Math.random() * .4 + .1;
+    }
+    update() {
+      this.x += this.vx; this.y += this.vy;
+      if (this.y < -10) this.reset();
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(220,255,0,${this.a})`;
+      ctx.fill();
+    }
+  }
+
+  function drawLine() {
+    lineT = Math.min(lineT + .002, 1);
+    const sx = W*.6, sy = H*.05, ex = W*.95, ey = H*.75;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(220,255,0,.04)';
+    ctx.lineWidth = 1;
+    ctx.shadowBlur = 16; ctx.shadowColor = 'rgba(220,255,0,.2)';
+    ctx.beginPath(); ctx.moveTo(sx, sy);
+    ctx.lineTo(sx+(ex-sx)*lineT, sy+(ey-sy)*lineT); ctx.stroke();
+    if (lineT > 0) {
+      ctx.fillStyle = 'rgba(220,255,0,.15)'; ctx.shadowBlur = 20;
+      ctx.beginPath();
+      ctx.arc(sx+(ex-sx)*lineT, sy+(ey-sy)*lineT, 3, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function loop() {
+    ctx.clearRect(0,0,W,H);
+    if (gridCache) ctx.drawImage(gridCache, 0, 0);
+    drawLine();
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(loop);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  loop();
+})();
+
+/* ══════════════════════════════════════════
+   BEFORE/AFTER SLIDER
+══════════════════════════════════════════ */
+(function initSlider() {
+  const wrap   = document.getElementById('compare-wrap');
+  const after  = document.getElementById('compare-after');
+  const handle = document.getElementById('compare-handle');
+  let dragging = false, pct = 50;
+
+  function setPos(x) {
+    const rect = wrap.getBoundingClientRect();
+    pct = Math.min(100, Math.max(0, ((x - rect.left) / rect.width) * 100));
+    after.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    handle.style.left = pct + '%';
+    handle.setAttribute('aria-valuenow', Math.round(pct));
+  }
+
+  handle.addEventListener('mousedown',  e => { dragging = true; e.preventDefault(); });
+  window.addEventListener('mouseup',    () => dragging = false);
+  window.addEventListener('mousemove',  e => { if (dragging) setPos(e.clientX); });
+
+  handle.addEventListener('touchstart', e => { dragging = true; e.preventDefault(); }, { passive: false });
+  window.addEventListener('touchend',   () => dragging = false);
+  window.addEventListener('touchmove',  e => { if (dragging) setPos(e.touches[0].clientX); }, { passive: true });
+
+  // Keyboard
+  handle.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft')  { pct = Math.max(0,   pct - 5); setPos(wrap.getBoundingClientRect().left + wrap.offsetWidth * pct / 100); }
+    if (e.key === 'ArrowRight') { pct = Math.min(100, pct + 5); setPos(wrap.getBoundingClientRect().left + wrap.offsetWidth * pct / 100); }
+  });
+
+  setPos(wrap.getBoundingClientRect().left + wrap.offsetWidth * 0.5);
+})();
+
+/* ══════════════════════════════════════════
+   SCROLL ANIMATIONS
+══════════════════════════════════════════ */
+(function initReveal() {
+  const els = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  els.forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
